@@ -19,6 +19,7 @@
    12. Footer
    13. Media query: tablet (768px and up)
    14. Media query: desktop (1024px and up, Figma 1440px frame)
+   14b. Media query: laptop (1279px and below)
    15. Media query: mobile (480px and below, Figma 390px frame)
 
    NOTE: Layout uses Flexbox and Grid only. No floats,
@@ -207,7 +208,7 @@ header nav {
   justify-content: center;
   width: 100%;
   min-height: 90px;
-  padding: var(--space-sm) var(--page-pad);
+  padding: var(--space-sm) var(--space-md);
   background-color: var(--color-surface);
 }
 
@@ -219,15 +220,15 @@ nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 36px;
+  gap: 12px 24px;
   padding: 0;
   list-style: none;
 }
 
 nav a {
   font-family: var(--font-heading);
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 18px;
+  line-height: 26px;
   font-weight: 700;
   text-decoration: none;
   color: var(--color-text);
@@ -489,7 +490,6 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xs);
   padding: var(--space-md) var(--page-pad);
   text-align: center;
   line-height: 1.5;
@@ -497,6 +497,9 @@ footer {
 }
 
 footer p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-bottom: 0;
 }
 
@@ -552,8 +555,9 @@ footer a:focus {
   #about {
     display: grid;
     grid-template-columns: 1fr 472px;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: repeat(3, auto) 1fr;
     column-gap: 80px;
+    row-gap: 0;
     align-items: start;
   }
 
@@ -566,7 +570,7 @@ footer a:focus {
   #about > figure,
   #about > img {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / -1;
   }
 
   #about img {
@@ -584,6 +588,18 @@ footer a:focus {
   #games li img,
   #hobbies li img {
     height: 225px;
+  }
+}
+
+
+/* ==========================================================
+   14b. MEDIA QUERY: LAPTOP (1279px and below)
+   Keeps the cipher on one line on smaller laptop screens.
+   ========================================================== */
+@media (max-width: 1279px) {
+  #secret code {
+    font-size: 44px;
+    line-height: 52px;
   }
 }
 
@@ -634,5 +650,10 @@ footer a:focus {
 
   aside dl {
     grid-template-columns: 1fr;
+  }
+
+  #secret code {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
   }
 }
